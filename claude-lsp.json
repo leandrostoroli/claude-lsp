@@ -1,0 +1,17 @@
+{
+  "$schema": "./claude-lsp.schema.json",
+  "servers": {
+    "typescript": {
+      "command": "typescript-language-server",
+      "args": ["--stdio"],
+      "filetypes": ["typescript", "typescriptreact", "javascript", "javascriptreact"],
+      "rootPatterns": ["tsconfig.json", "jsconfig.json", "package.json"]
+    }
+  },
+  "aliases": {
+    "ts": "typescript",
+    "js": "typescript",
+    "tsx": "typescript",
+    "jsx": "typescript"
+  }
+}

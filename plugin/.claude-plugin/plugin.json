@@ -1,0 +1,6 @@
+{
+  "name": "claude-lsp",
+  "version": "1.0.0",
+  "description": "Semantic code navigation using Language Server Protocol. Provides go-to-definition, find-references, hover, symbols, and diagnostics via real LSP servers.",
+  "author": { "name": "Leandro Storoli" }
+}

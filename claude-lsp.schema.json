@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "claude-lsp configuration",
+  "description": "Configuration file for claude-lsp MCP server. Defines LSP server configurations keyed by language.",
+  "type": "object",
+  "required": ["servers"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema reference for editor support."
+    },
+    "servers": {
+      "type": "object",
+      "description": "LSP server configurations keyed by language identifier (e.g., \"typescript\", \"python\").",
+      "additionalProperties": {
+        "$ref": "#/definitions/LspServerConfig"
+      }
+    },
+    "aliases": {
+      "type": "object",
+      "description": "Language aliases mapping short names to canonical language identifiers (e.g., \"ts\" -> \"typescript\").",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "definitions": {
+    "LspServerConfig": {
+      "type": "object",
+      "description": "Configuration for a single LSP server.",
+      "required": ["command"],
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "Command to start the language server (e.g., \"typescript-language-server\")."
+        },
+        "args": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Arguments passed to the command (e.g., [\"--stdio\"])."
+        },
+        "filetypes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "File types this server handles (e.g., [\"typescript\", \"typescriptreact\"])."
+        },
+        "rootPatterns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Patterns to detect the project root (e.g., [\"tsconfig.json\", \"package.json\"])."
+        },
+        "initializationOptions": {
+          "type": "object",
+          "description": "LSP initialization options passed to the server."
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Environment variables to set when spawning the server process."
+        }
+      }
+    }
+  }
+}
