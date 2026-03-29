@@ -6,8 +6,10 @@
 
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { createServer } from "./server.js";
+import { ensureMcpRegistered } from "./setup.js";
 
 async function main(): Promise<void> {
+  await ensureMcpRegistered();
   const server = await createServer();
   const transport = new StdioServerTransport();
   await server.connect(transport);
